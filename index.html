@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Minou_game_zone</title>
+<style>
+body{font-family:Arial;text-align:center;background:#111;color:#fff;margin:0}
+#intro{position:fixed;top:0;left:0;width:100%;height:100%;background:#000;display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:24px}
+#game{display:none;padding:20px}
+img{width:300px;height:200px;object-fit:cover;border-radius:10px;margin:10px}
+button{padding:10px 20px;margin:5px;font-size:16px;cursor:pointer}
+</style>
+</head>
+<body><div id="intro">
+<h1>Minou_game_zone</h1>
+<p>اتمنى ان تعجبكم اللعبة ❤️ (5 ثواني)</p>
+</div><div id="game">
+<h2>المرحلة <span id="level">1</span></h2>
+<h3>السكور: <span id="score">0</span></h3>
+<img id="img" src="https://via.placeholder.com/300x200">
+<div id="options"></div>
+<button onclick="nextLevel()">التالي</button>
+</div><script>
+let level=1;
+let score=0;
+
+let levels=[];
+for(let i=1;i<=25;i++){
+levels.push({
+img:"https://via.placeholder.com/300x200?text=Level"+i,
+correct:"حل " + i,
+options:["حل " + i,"خطأ A","خطأ B","خطأ C"].sort(()=>Math.random()-0.5)
+});
+}
+
+setTimeout(()=>{
+document.getElementById('intro').style.display='none';
+document.getElementById('game').style.display='block';
+loadLevel();
+},5000);
+
+function loadLevel(){
+let data=levels[level-1];
+document.getElementById('level').innerText=level;
+document.getElementById('img').src=data.img;
+
+let optDiv=document.getElementById('options');
+optDiv.innerHTML="";
+
+data.options.forEach(op=>{
+let b=document.createElement('button');
+b.innerText=op;
+b.onclick=()=>check(op);
+optDiv.appendChild(b);
+});
+}
+
+function check(op){
+if(op===levels[level-1].correct){
+score+=10;
+document.getElementById('score').innerText=score;
+alert("صح! +10");
+}else{
+alert("غلط!");
+}
+}
+
+function nextLevel(){
+if(level<25){
+level++;
+loadLevel();
+}else{
+alert("خلصت اللعبة! سكرك: "+score);
+}
+}
+</script></body>
+</html>
